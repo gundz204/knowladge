@@ -1,0 +1,45 @@
+# ===============================
+# .htaccess untuk root belajar-online
+# ===============================
+
+# Matikan directory listing untuk semua folder
+Options -Indexes
+
+# Default file ketika folder diakses
+DirectoryIndex index.php
+
+# ===============================
+# Proteksi folder views/admin
+# ===============================
+<If "%{REQUEST_URI} =~ m#^/app/views/admin#">
+    DirectoryIndex dashboard.php
+</If>
+
+# ===============================
+# Proteksi folder views/user
+# ===============================
+<If "%{REQUEST_URI} =~ m#^/app/views/user#">
+    DirectoryIndex dashboard.php
+</If>
+
+# ===============================
+# Proteksi folder views/auth
+# ===============================
+<If "%{REQUEST_URI} =~ m#^/app/views/auth#">
+    DirectoryIndex login.php
+</If>
+
+# ===============================
+# Tambahan proteksi file PHP
+# ===============================
+<FilesMatch "\.(php|inc)$">
+    Require all granted
+</FilesMatch>
+
+# ===============================
+# Redirect direct access ke index.php kalau mau
+# ===============================
+RewriteEngine On
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^.*$ index.php [L,QSA]
